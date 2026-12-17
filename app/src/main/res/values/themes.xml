@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.RetroColeccion" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Pantalla de girar/recortar fotos -->
+    <style name="Theme.Recorte" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <item name="colorPrimary">#C62828</item>
+        <item name="colorPrimaryDark">#8E0000</item>
+        <item name="colorAccent">#FF5F52</item>
+    </style>
+</resources>

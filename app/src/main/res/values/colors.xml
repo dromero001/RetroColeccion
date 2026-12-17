@@ -1,0 +1,6 @@
+<resources>
+    <color name="ic_fondo_doble">#C62828</color>
+    <color name="ic_fondo_portatil">#2E4057</color>
+    <color name="ic_fondo_cartucho">#3949AB</color>
+    <color name="ic_fondo_mando">#F9A825</color>
+</resources>

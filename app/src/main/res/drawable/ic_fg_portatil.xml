@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portátil vertical genérica (diseño propio, sin imitar ninguna consola concreta) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- cuerpo con las cuatro esquinas iguales -->
+    <path android:fillColor="#CFD8DC" android:pathData="M39,24h30a5,5 0 0 1 5,5v50a5,5 0 0 1 -5,5h-30a5,5 0 0 1 -5,-5v-50a5,5 0 0 1 5,-5z" />
+    <!-- pantalla -->
+    <path android:fillColor="#37474F" android:pathData="M38,28h32v25h-32z" />
+    <path android:fillColor="#4FC3F7" android:pathData="M41,31h26v19h-26z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M45,43h4v4h-4zM51,39h4v8h-4zM57,35h4v12h-4z" />
+    <!-- cruceta -->
+    <path android:fillColor="#37474F" android:pathData="M41.5,59h5v12h-5zM38,62.5h12v5h-12z" />
+    <!-- botones -->
+    <path android:fillColor="#FF7043" android:pathData="M68,61m-3,0a3,3 0 1 1 6,0a3,3 0 1 1 -6,0" />
+    <path android:fillColor="#FF7043" android:pathData="M61,66m-3,0a3,3 0 1 1 6,0a3,3 0 1 1 -6,0" />
+    <path android:fillColor="#78909C" android:pathData="M47,76h5v1.6h-5zM56,76h5v1.6h-5z" />
+</vector>

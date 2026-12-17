@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Avisos de precio (Android 13 o superior pide permiso) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Solo para guardar fotos en la galería en Android 9 o anterior -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- Para saber si Wallapop y Vinted están instalados y abrirlos -->
+    <queries>
+        <package android:name="com.wallapop" />
+        <package android:name="fr.vinted" />
+    </queries>
+
+    <application
+        android:name=".RetroApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_doble"
+        android:roundIcon="@mipmap/ic_doble"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RetroColeccion">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Un alias por icono: solo uno está activo y es el que aparece en el móvil (se elige en Ajustes). -->
+        <activity-alias
+            android:name=".IconoDoble"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_doble"
+            android:roundIcon="@mipmap/ic_doble"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconoPortatil"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_portatil"
+            android:roundIcon="@mipmap/ic_portatil"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconoCartucho"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_cartucho"
+            android:roundIcon="@mipmap/ic_cartucho"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconoMando"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_mando"
+            android:roundIcon="@mipmap/ic_mando"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Descargar los lectores de códigos de barras de Google al instalar (y no en el primer uso) -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui,barcode" />
+
+        <!-- Editor para girar y recortar fotos (librería Android Image Cropper): necesita un tema AppCompat. -->
+        <activity
+            android:name="com.canhub.cropper.CropImageActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Recorte"
+            tools:replace="android:exported" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fotos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

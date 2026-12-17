@@ -1,0 +1,15 @@
+# Compilación
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+
+# Firma de la app: NO subir (guárdala aparte)
+keystore/
+
+# Configuración solo para pruebas en el emulador de desarrollo
+app/src/debug/
+
+# Compras incluidas en la APK 3.1 (datos personales: no se suben)
+app/src/main/assets/compras/

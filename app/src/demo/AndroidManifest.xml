@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Solo en la variante demo: carga datos de ejemplo inventados si la base está vacía. -->
+        <provider
+            android:name=".demo.ProveedorDemo"
+            android:authorities="${applicationId}.datosdemo"
+            android:exported="false" />
+    </application>
+</manifest>

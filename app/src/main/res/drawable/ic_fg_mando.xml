@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mando de juegos genérico con dos empuñaduras (diseño propio, sin imitar ningún mando concreto) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#ECEFF1" android:pathData="M38,38h32c8,0 13,4 15,12l4,16c1.5,6 -2,10 -7,10c-3.5,0 -6,-2 -8,-5l-3,-5h-34l-3,5c-2,3 -4.5,5 -8,5c-5,0 -8.5,-4 -7,-10l4,-16c2,-8 7,-12 15,-12z" />
+    <!-- cruceta -->
+    <path android:fillColor="#37474F" android:pathData="M33.5,45h5v14h-5zM29,49.5h14v5h-14z" />
+    <!-- cuatro botones del mismo color -->
+    <path android:fillColor="#546E7A" android:pathData="M72,46.5m-2.6,0a2.6,2.6 0 1 1 5.2,0a2.6,2.6 0 1 1 -5.2,0" />
+    <path android:fillColor="#546E7A" android:pathData="M72,57.5m-2.6,0a2.6,2.6 0 1 1 5.2,0a2.6,2.6 0 1 1 -5.2,0" />
+    <path android:fillColor="#546E7A" android:pathData="M66.5,52m-2.6,0a2.6,2.6 0 1 1 5.2,0a2.6,2.6 0 1 1 -5.2,0" />
+    <path android:fillColor="#546E7A" android:pathData="M77.5,52m-2.6,0a2.6,2.6 0 1 1 5.2,0a2.6,2.6 0 1 1 -5.2,0" />
+    <!-- palancas -->
+    <path android:fillColor="#78909C" android:pathData="M46,61m-4,0a4,4 0 1 1 8,0a4,4 0 1 1 -8,0" />
+    <path android:fillColor="#78909C" android:pathData="M62,61m-4,0a4,4 0 1 1 8,0a4,4 0 1 1 -8,0" />
+</vector>
