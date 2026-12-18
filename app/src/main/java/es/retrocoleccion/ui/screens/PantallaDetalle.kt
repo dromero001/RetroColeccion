@@ -77,6 +77,7 @@ import es.retrocoleccion.data.fechaHora
 import es.retrocoleccion.data.parsearEuros
 import es.retrocoleccion.ui.ConsultarPrecio
 import es.retrocoleccion.ui.Dato
+import es.retrocoleccion.ui.DatoRegion
 import es.retrocoleccion.ui.nombrePrecio
 import es.retrocoleccion.ui.VisorFotos
 import es.retrocoleccion.ui.app
@@ -210,7 +211,7 @@ fun PantallaDetalle(
                     }
                     if (j.esJuego && fuente != null) Dato("Rareza (${fuente.nombre})", j.rareza.ifBlank { "—" })
                     Dato("Incluye", j.contenido + if (j.extras.isNotBlank()) " + ${j.extras}" else "")
-                    Dato("Región", j.region)
+                    DatoRegion(j.region)
                     if (j.edicion.isNotBlank()) Dato("Edición", j.edicion)
                     if (j.listaEtiquetas.isNotEmpty()) Dato("Etiquetas", j.listaEtiquetas.joinToString(", "))
                     j.codigoBarras?.let { Dato("Código de barras", it) }

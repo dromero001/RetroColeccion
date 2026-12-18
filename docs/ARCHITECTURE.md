@@ -83,7 +83,7 @@ Data types shared by all sources: `Precio`, `Ficha`, `FichaCompleta`, `Catalogo`
 
 | File | Responsibility |
 |---|---|
-| `Modelos.kt` | Room entities `Juego`, `PrecioHistorico`, `Deseo`, `CodigoBarras`, `Valoracion`; enums `Estado` (condition) and `Tipo` (item type); `Plataformas` (36 built-in platforms + ones discovered at runtime); `REGIONES`. Computed properties on `Juego`: `gananciaCent`, `gananciaPotencialCent`, `valorColeccionCent`, `valoradoPorCompra`, `contenido`, `imagen`. |
+| `Modelos.kt` | Room entities `Juego`, `PrecioHistorico`, `Deseo`, `CodigoBarras`, `Valoracion`; enums `Estado` (condition) and `Tipo` (item type); `Plataformas` (36 built-in platforms + ones discovered at runtime); `Region` / `VERSIONES_DE_CAJA` (box language versions with their code and Nintendo of Europe triangle colour) and `REGIONES` (their names, the value stored in `Juego.region`). Computed properties on `Juego`: `gananciaCent`, `gananciaPotencialCent`, `valorColeccionCent`, `valoradoPorCompra`, `contenido`, `imagen`. |
 | `BaseDatos.kt` | `@Database` (version 3, `exportSchema = false`), `JuegoDao`, `Conversores` (photo lists stored as JSON arrays; enums stored by key), `MIGRACION_1_2`, `MIGRACION_2_3`. DB file: `coleccion.db`. |
 | `Repositorio.kt` | Data access, photo files (`filesDir/fotos`), covers (`filesDir/caratulas`), delete-with-undo, sell / undo sale, purchase import, page download and **`valorarColeccion`** (§5.2). |
 | `Valorador.kt` | Runs a valuation outside the screens and publishes progress/result/error as a `StateFlow`. |

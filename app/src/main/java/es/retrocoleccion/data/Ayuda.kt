@@ -104,6 +104,10 @@ object Ayuda {
                     "Precintado (sin abrir)." + (if (fuente != null) " El precio $fuente que se usa es el de ese estado." else ""),
                 "En «¿Qué incluye?» marcas caja, manual y cartucho. También puedes poner extras, región, edición, " +
                     "etiquetas y notas.",
+                "La región es la versión de la caja. En las europeas te la dicen el triángulo de color de abajo del " +
+                    "lomo (rosa: España; amarillo dorado: España y Portugal; granate: Europa, varios idiomas; azul: " +
+                    "Italia; rojo: Francia…) y el final del código de la caja (…-ESP, …-EAP, …-ITA). En la lista " +
+                    "de regiones cada una lleva su triángulo.",
             ),
         ),
         SeccionAyuda(

@@ -23,8 +23,8 @@ android {
         applicationId = "es.retrocoleccion"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20
-        versionName = "3.6"
+        versionCode = 21
+        versionName = "3.7"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

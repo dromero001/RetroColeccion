@@ -9,6 +9,16 @@ All notable changes to RetroColección, reconstructed from the git history. Vers
   database it loads invented sample data — fictitious titles, synthetic covers (a colour and the title as text),
   prices, sold items, wishes and a valuation history — for the README screenshots.
 
+## [3.7] (21) — 2026-12-18
+### Added
+- **Box version with Nintendo of Europe's coloured triangle**: the region list now names each European language
+  version by its box code and spine triangle — PAL España (ESP, pink), PAL España y Portugal (EAP), PAL Europa (EUR,
+  multilingual), PAL Italia (ITA), PAL Francia (FRA), PAL Alemania (NOE), PAL Reino Unido (UKV), PAL Holanda (HOL),
+  PAL Portugal (POR) and PAL nórdica (SCN). The picker and the detail screen show the triangle; the sale text adds the
+  code («PAL Italia (ITA)»). Source of the colours: nanaky.eu/NintendoTriangles.html. Stored values are unchanged (no
+  migration): «PAL España» and «PAL Europa» keep their text.
+- `PruebaRegiones` (stored values still valid, one code and colour per European version).
+
 ## [3.6] (20) — 2026-12-17
 ### Added
 - **«Consultar precio en…»** on each game (detail and edit screens) and wish: opens in the browser the search for its

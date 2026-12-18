@@ -103,6 +103,10 @@ import es.retrocoleccion.ai.Sugerencia
 import es.retrocoleccion.data.Estado
 import es.retrocoleccion.data.Tipo
 import es.retrocoleccion.data.REGIONES
+import es.retrocoleccion.data.VERSIONES_DE_CAJA
+import es.retrocoleccion.data.conCodigo
+import es.retrocoleccion.data.regionDe
+import es.retrocoleccion.ui.TrianguloRegion
 import es.retrocoleccion.data.Juego
 import es.retrocoleccion.data.Plataformas
 import es.retrocoleccion.data.centAEditable
@@ -796,7 +800,7 @@ fun PantallaEditar(
                 label = { Text(if (tipo == Tipo.JUEGO) "Extras (steelbook, insertos, pegatinas…)" else "Qué incluye (cargador, lápiz, tarjeta SD, manuales…)") },
                 singleLine = true, modifier = Modifier.fillMaxWidth(),
             )
-            SelectorTexto("Región", region, REGIONES) { region = it }
+            SelectorRegion(region) { region = it }
             OutlinedTextField(
                 value = edicion, onValueChange = { edicion = it }, label = { Text("Edición (normal, especial, coleccionista…)") },
                 singleLine = true, modifier = Modifier.fillMaxWidth(),
@@ -1291,13 +1295,36 @@ private fun CampoEuros(etiqueta: String, valor: String, cambiar: (String) -> Uni
     )
 }
 
+/**
+ * Región = versión de la caja. Las europeas llevan el triángulo de color del lomo y el código del final del código de
+ * la caja (…-ESP, …-ITA), para elegirla mirando la caja.
+ */
 @Composable
-private fun SelectorTexto(etiqueta: String, actual: String, opciones: List<String>, elegir: (String) -> Unit) {
+private fun SelectorRegion(actual: String, elegir: (String) -> Unit) {
     var abierto by remember { mutableStateOf(false) }
+    val r = regionDe(actual)
     Box {
-        OutlinedButton(onClick = { abierto = true }, modifier = Modifier.fillMaxWidth()) { Text("$etiqueta: $actual") }
+        OutlinedButton(onClick = { abierto = true }, modifier = Modifier.fillMaxWidth()) {
+            TrianguloRegion(r?.colorTriangulo)
+            if (r?.colorTriangulo != null) Spacer(Modifier.width(8.dp))
+            Text("Región: ${r?.conCodigo() ?: actual}")
+        }
         DropdownMenu(expanded = abierto, onDismissRequest = { abierto = false }) {
-            opciones.forEach { o -> DropdownMenuItem(text = { Text(o) }, onClick = { abierto = false; elegir(o) }) }
+            VERSIONES_DE_CAJA.forEach { v ->
+                DropdownMenuItem(
+                    leadingIcon = { TrianguloRegion(v.colorTriangulo, Modifier.size(18.dp)) },
+                    text = {
+                        Column {
+                            Text(v.conCodigo())
+                            if (v.idiomas.isNotBlank()) {
+                                Text(v.idiomas, style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    },
+                    onClick = { abierto = false; elegir(v.nombre) },
+                )
+            }
         }
     }
 }

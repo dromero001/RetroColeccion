@@ -164,8 +164,27 @@ En **«Estado de esta copia»** elige:
 El estado se usa en las búsquedas de «Consultar precio en…» (se añade «completo» o «precintado»).
 
 En **«¿Qué incluye?»** marca *Caja*, *Manual* y *Cartucho*. También puedes indicar **Extras** (steelbook, insertos,
-pegatinas…), **Región** (PAL España, PAL Europa, NTSC-U, NTSC-J, Otra), **Edición** (normal, especial,
-coleccionista…), **Etiquetas** separadas por comas y **Notas**.
+pegatinas…), **Región**, **Edición** (normal, especial, coleccionista…), **Etiquetas** separadas por comas y
+**Notas**.
+
+La **región** es la versión de la caja. Las cajas europeas de Nintendo llevan abajo del lomo un **triángulo de color**
+y, al final del código de la caja, las letras de la versión (CTR-P-XXXX-**ESP**, NTR-XXXX-**ITA**). En la lista cada
+región lleva su triángulo:
+
+| Región | Código | Triángulo | Idiomas |
+|---|---|---|---|
+| PAL España | ESP | rosa | Español |
+| PAL España y Portugal | EAP | amarillo dorado | Español y portugués |
+| PAL Europa | EUR | granate | Varios (casi siempre con español) |
+| PAL Italia | ITA | azul | Italiano |
+| PAL Francia | FRA | rojo | Francés |
+| PAL Alemania | NOE | azul oscuro | Alemán |
+| PAL Reino Unido | UKV | verde | Inglés |
+| PAL Holanda | HOL | azul claro | Neerlandés |
+| PAL Portugal | POR | verde azulado | Portugués |
+| PAL nórdica | SCN | amarillo verdoso | Danés, finés, noruego y sueco |
+
+Además están NTSC-U (América), NTSC-J (Japón) y Otra.
 
 ## 7. Precios y «Consultar precio en…»
 

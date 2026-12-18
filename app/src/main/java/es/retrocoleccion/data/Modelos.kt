@@ -183,7 +183,41 @@ data class Juego(
         get() = if (valorCent != null) valorCent - (precioCompraCent ?: 0) else null
 }
 
-val REGIONES = listOf("PAL España", "PAL Europa", "NTSC-U (América)", "NTSC-J (Japón)", "Otra")
+/**
+ * Versión de la caja. En Europa, Nintendo marca la versión de idioma con un triángulo de color abajo del lomo y con el
+ * final del código de la caja (CTR-P-XXXX-ESP, NTR-XXXX-ITA…); tabla de nanaky.eu/NintendoTriangles.html.
+ * [nombre] es lo que se guarda en `Juego.region`: «PAL España» y «PAL Europa» no cambian (copias ya guardadas).
+ */
+data class Region(
+    val nombre: String,
+    val codigo: String? = null,
+    val idiomas: String = "",
+    val colorTriangulo: Long? = null,
+)
+
+val VERSIONES_DE_CAJA = listOf(
+    Region("PAL España", "ESP", "Español", 0xFFFF8498),
+    Region("PAL España y Portugal", "EAP", "Español y portugués", 0xFFF4D529),
+    Region("PAL Europa", "EUR", "Varios idiomas (casi siempre con español)", 0xFF7E3D5D),
+    Region("PAL Italia", "ITA", "Italiano", 0xFF3D7DAB),
+    Region("PAL Francia", "FRA", "Francés", 0xFFF73427),
+    Region("PAL Alemania", "NOE", "Alemán", 0xFF211E75),
+    Region("PAL Reino Unido", "UKV", "Inglés", 0xFF44AC55),
+    Region("PAL Holanda", "HOL", "Neerlandés", 0xFF21A8D8),
+    Region("PAL Portugal", "POR", "Portugués", 0xFF4A808B),
+    Region("PAL nórdica", "SCN", "Danés, finés, noruego y sueco", 0xFFD7DB1A),
+    Region("NTSC-U (América)"),
+    Region("NTSC-J (Japón)"),
+    Region("Otra"),
+)
+
+val REGIONES = VERSIONES_DE_CAJA.map { it.nombre }
+
+/** La versión con ese nombre, o null si es un texto que ya no está en la lista. */
+fun regionDe(nombre: String): Region? = VERSIONES_DE_CAJA.firstOrNull { it.nombre == nombre }
+
+/** «PAL Italia (ITA)»; sin código, solo el nombre. */
+fun Region.conCodigo(): String = if (codigo != null) "$nombre ($codigo)" else nombre
 
 /** Precio de un juego en la fuente de precios (por estado) en un día. Se guarda en cada valoración, también la nocturna. */
 @Entity(

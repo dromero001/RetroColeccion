@@ -26,7 +26,7 @@ object Anuncios {
             appendLine()
             appendLine("• Estado: $estadoTexto")
             if (j.estado != Estado.PRECINTADO) appendLine("• Incluye: ${j.contenido.lowercase()}" + if (j.extras.isNotBlank()) " + ${j.extras}" else "")
-            appendLine("• Región: ${j.region}" + if (j.edicion.isNotBlank()) " · Edición ${j.edicion}" else "")
+            appendLine("• Región: ${regionDe(j.region)?.conCodigo() ?: j.region}" + if (j.edicion.isNotBlank()) " · Edición ${j.edicion}" else "")
             if (j.lanzamiento.isNotBlank()) appendLine("• Lanzamiento: ${j.lanzamiento}")
             if (j.genero.isNotBlank()) appendLine("• Género: ${j.genero}")
             appendLine("• Las fotos son del juego que envío.")
