@@ -3,14 +3,22 @@
 All notable changes to RetroColección, reconstructed from the git history. Versions follow `versionName` in
 `app/build.gradle.kts` (the `versionCode` is shown in brackets). Dates are commit dates (2026).
 
-## [Unreleased]
+## [3.8] (22) — 2026-12-18
+### Fixed
+- **Old region values keep their old meaning.** Before 3.7, «PAL Europa» meant any non-Spanish European copy and
+  «PAL España» any Spanish copy; 3.7 showed them (and wrote them in the sale text) as the EUR and ESP box versions. They
+  are now generic again — no code, no triangle, unchanged in the sale text — and the specific versions have their own
+  names: «PAL España, solo español» (ESP) and «PAL Europa multilingüe» (EUR, «Varios idiomas (según el juego)»).
+- The spine triangle has an outline, so dark blue (NOE) is visible in the dark theme and yellow (EAP, SCN) in the light one.
+### Changed
+- Manual and help: how to choose when the version is unknown, and the French third-party (fuchsia) triangle.
+- `PruebaRegiones` checks the whole code and colour table, the generic values and the region line of the sale text.
+
+## [3.7] (21) — 2026-12-18
 ### Added
 - `publicaDemo` build variant (applicationId `es.retrocoleccion.demo`, «RetroColección demo», debug key): on an empty
   database it loads invented sample data — fictitious titles, synthetic covers (a colour and the title as text),
   prices, sold items, wishes and a valuation history — for the README screenshots.
-
-## [3.7] (21) — 2026-12-18
-### Added
 - **Box version with Nintendo of Europe's coloured triangle**: the region list now names each European language
   version by its box code and spine triangle — PAL España (ESP, pink), PAL España y Portugal (EAP), PAL Europa (EUR,
   multilingual), PAL Italia (ITA), PAL Francia (FRA), PAL Alemania (NOE), PAL Reino Unido (UKV), PAL Holanda (HOL),

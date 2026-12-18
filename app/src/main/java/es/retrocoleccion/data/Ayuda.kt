@@ -105,9 +105,10 @@ object Ayuda {
                 "En «¿Qué incluye?» marcas caja, manual y cartucho. También puedes poner extras, región, edición, " +
                     "etiquetas y notas.",
                 "La región es la versión de la caja. En las europeas te la dicen el triángulo de color de abajo del " +
-                    "lomo (rosa: España; amarillo dorado: España y Portugal; granate: Europa, varios idiomas; azul: " +
-                    "Italia; rojo: Francia…) y el final del código de la caja (…-ESP, …-EAP, …-ITA). En la lista " +
-                    "de regiones cada una lleva su triángulo.",
+                    "lomo (rosa: España, solo español; amarillo dorado: España y Portugal; granate: Europa " +
+                    "multilingüe; azul: Italia; rojo o fucsia: Francia…) y el final del código de la caja (…-ESP, " +
+                    "…-EAP, …-ITA). En la lista cada versión lleva su triángulo. Si no sabes cuál es, elige «PAL " +
+                    "España» o «PAL Europa», sin versión: el anuncio no dirá ningún código.",
             ),
         ),
         SeccionAyuda(

@@ -186,7 +186,11 @@ data class Juego(
 /**
  * Versión de la caja. En Europa, Nintendo marca la versión de idioma con un triángulo de color abajo del lomo y con el
  * final del código de la caja (CTR-P-XXXX-ESP, NTR-XXXX-ITA…); tabla de nanaky.eu/NintendoTriangles.html.
- * [nombre] es lo que se guarda en `Juego.region`: «PAL España» y «PAL Europa» no cambian (copias ya guardadas).
+ * [nombre] es lo que se guarda en `Juego.region`.
+ *
+ * «PAL España» y «PAL Europa» son las GENÉRICAS de siempre (antes de la 3.7: cualquier copia española / cualquier copia
+ * europea no española): sin código ni triángulo, para no mostrar ni anunciar una versión que nadie eligió (3.8). Las
+ * versiones concretas de España y Europa tienen nombre propio.
  */
 data class Region(
     val nombre: String,
@@ -196,9 +200,11 @@ data class Region(
 )
 
 val VERSIONES_DE_CAJA = listOf(
-    Region("PAL España", "ESP", "Español", 0xFFFF8498),
+    Region("PAL España", idiomas = "Copia española, sin decir qué versión de caja"),
+    Region("PAL España, solo español", "ESP", "Español", 0xFFFF8498),
     Region("PAL España y Portugal", "EAP", "Español y portugués", 0xFFF4D529),
-    Region("PAL Europa", "EUR", "Varios idiomas (casi siempre con español)", 0xFF7E3D5D),
+    Region("PAL Europa", idiomas = "Copia europea no española, sin decir qué versión de caja"),
+    Region("PAL Europa multilingüe", "EUR", "Varios idiomas (según el juego)", 0xFF7E3D5D),
     Region("PAL Italia", "ITA", "Italiano", 0xFF3D7DAB),
     Region("PAL Francia", "FRA", "Francés", 0xFFF73427),
     Region("PAL Alemania", "NOE", "Alemán", 0xFF211E75),

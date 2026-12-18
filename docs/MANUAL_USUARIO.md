@@ -173,16 +173,20 @@ región lleva su triángulo:
 
 | Región | Código | Triángulo | Idiomas |
 |---|---|---|---|
-| PAL España | ESP | rosa | Español |
+| PAL España, solo español | ESP | rosa | Español |
 | PAL España y Portugal | EAP | amarillo dorado | Español y portugués |
-| PAL Europa | EUR | granate | Varios (casi siempre con español) |
+| PAL Europa multilingüe | EUR | granate | Varios (según el juego) |
 | PAL Italia | ITA | azul | Italiano |
-| PAL Francia | FRA | rojo | Francés |
+| PAL Francia | FRA | rojo (fucsia en juegos de otras compañías) | Francés |
 | PAL Alemania | NOE | azul oscuro | Alemán |
 | PAL Reino Unido | UKV | verde | Inglés |
 | PAL Holanda | HOL | azul claro | Neerlandés |
 | PAL Portugal | POR | verde azulado | Portugués |
 | PAL nórdica | SCN | amarillo verdoso | Danés, finés, noruego y sueco |
+
+Si no sabes qué versión es, elige **PAL España** o **PAL Europa** sin más: son las de siempre (una copia española
+o una europea no española), no llevan código ni triángulo y el anuncio no dirá ninguna versión. Las copias que
+guardaste antes de la versión 3.7 tienen estas, así que su anuncio sigue diciendo lo mismo que antes.
 
 Además están NTSC-U (América), NTSC-J (Japón) y Otra.
 

@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -56,10 +57,13 @@ fun Miniatura(ruta: String?, tam: Dp = 64.dp, modifier: Modifier = Modifier) {
     }
 }
 
-/** Fila "etiqueta ........ valor". */
+/** El triángulo de color del lomo de las cajas europeas de Nintendo (versión de la caja); nada si no tiene. */
 @Composable
 fun TrianguloRegion(color: Long?, modifier: Modifier = Modifier.size(14.dp)) {
     if (color == null) return
+    // 3.8: con contorno, porque algunos colores casi no se ven solos (azul oscuro de NOE en el tema oscuro, amarillos
+    // de EAP y SCN en el claro)
+    val contorno = MaterialTheme.colorScheme.onSurfaceVariant
     // Como en el lomo de las cajas europeas: un triángulo rectángulo en la esquina de abajo.
     Canvas(modifier) {
         val triangulo = Path().apply {
@@ -69,6 +73,7 @@ fun TrianguloRegion(color: Long?, modifier: Modifier = Modifier.size(14.dp)) {
             close()
         }
         drawPath(triangulo, Color(color))
+        drawPath(triangulo, contorno, style = Stroke(width = 1.dp.toPx()))
     }
 }
 
@@ -90,6 +95,7 @@ fun DatoRegion(region: String) {
     }
 }
 
+/** Fila "etiqueta ........ valor". */
 @Composable
 fun Dato(
     etiqueta: String,
